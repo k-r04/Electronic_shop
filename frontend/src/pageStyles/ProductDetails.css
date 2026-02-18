@@ -9,11 +9,12 @@
     align-items: center;
   }
   .product-image-container {
-    position: sticky;
-    top: 40px;
+    position: static; /* Changed from sticky to static to prevent movement during scrolling */
+    top: auto; /* Reset top property */
     z-index: 10;
     margin-bottom: 20px;
     width: 500px;
+    height: auto; /* Ensure the container adjusts to the image height */
   }
   
 
@@ -26,6 +27,10 @@
   }
   .product-thumbnails{
     margin-top: 20px;
+    position: static; /* Ensure thumbnails remain static as well */
+    display: flex;
+    justify-content: center; /* Align thumbnails at the bottom */
+    gap: 10px; /* Add spacing between thumbnails */
   }
   .thumbnail-image {
     width: 80px;
@@ -203,6 +208,5 @@
       }  
  
   }
-  
-  
-  
+
+

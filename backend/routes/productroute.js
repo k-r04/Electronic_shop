@@ -13,7 +13,7 @@ router.route("/product/:id")
 
 router.route("/review").put(verifyUserAuth,createReviewProduct);
 
-router.route("/reviews").get(getProductReviews).delete(verifyUserAuth,deleteReview);
+router.route("/admin/reviews").get(verifyUserAuth,roleBasedAccess("admin"),getProductReviews).delete(verifyUserAuth,roleBasedAccess("admin"),deleteReview);
 
 router.route("/admin/products")
 .get(verifyUserAuth,roleBasedAccess("admin"),getadminproducts);

@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import axios from '../../axios.js';
+import { act } from 'react';
 
 // fetch all products for admin dashboard
 export const fetchAdminProduct = createAsyncThunk(
@@ -198,6 +199,39 @@ export const updateOrderStatus = createAsyncThunk(
   }
 );
 
+// Fetch all reviews
+export const fetchProductReviews = createAsyncThunk(
+  'admin/fetchProductReviews',
+  async (productId, { rejectWithValue }) => {
+    try {
+      const { data } = await axios.get(`/admin/reviews?id=${productId}`);
+      return data;
+    } catch (error) {
+      const message =
+        error?.response?.data?.message ||
+        error?.message ||
+        'error while fetching the product reviews';
+      return rejectWithValue(message);
+    }
+  }
+);
+
+// delete review for admin dashboard
+export const deleteReview = createAsyncThunk(
+  'admin/deleteReview',
+  async ({ productId, reviewId }, { rejectWithValue }) => {
+    try {
+      const { data } = await axios.delete(`/admin/reviews?productId=${productId}&id=${reviewId}`);
+      return data;
+    } catch (error) {
+      const message =
+        error?.response?.data?.message ||
+        error?.message ||
+        'error while deleting the review';
+      return rejectWithValue(message);
+    }
+  }
+);
 const AdminSlice = createSlice({
   name: 'admin',
   initialState: {
@@ -212,6 +246,8 @@ const AdminSlice = createSlice({
     message: null,
     orders: [],
     totalAmount: 0,
+    order: {},
+    reviews: []
   },
   reducers: {
     removeErrors: (state) => {
@@ -414,7 +450,36 @@ const AdminSlice = createSlice({
         state.loading = false;
         state.error = action.payload || 'Failed to update order status';
       });
-  },
+      // fetch product reviews
+      builder
+      .addCase(fetchProductReviews.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchProductReviews.fulfilled, (state, action) => {
+        state.loading = false;
+        state.reviews = action.payload.reviews;
+      })
+      .addCase(fetchProductReviews.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || 'Failed to fetch product reviews';
+      });
+      // delete review
+      builder
+      .addCase(deleteReview.pending, (state, action) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(deleteReview.fulfilled, (state, action) => {
+        state.loading = false;
+       state.success = action.payload.success;
+       state.message = action.payload.message;
+      })
+      .addCase(deleteReview.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || 'Failed to delete review';
+      });
+  },  
 });
 
 export const { removeErrors, removeSuccess, clearMessage } = AdminSlice.actions;

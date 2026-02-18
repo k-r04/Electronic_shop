@@ -1,7 +1,7 @@
 .footer {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    padding: 2rem 0;
+    padding: 1.5rem 0;
     box-shadow: 0px -4px 10px rgba(0, 0, 0, 0.1);
     margin:2rem 0 0 0;
   }
@@ -14,11 +14,13 @@
     max-width: 1600px;
     margin: 0 auto;
     padding: 0 1rem;
+    flex-wrap: wrap;
   }
   
   .footer-section {
     flex: 1;
     min-width: 250px;
+    text-align: center;
   }
   
   .footer-section h3 {
@@ -34,6 +36,24 @@
     color: var(--text-secondary);
     line-height: 1.5;
     margin-bottom: 0.8rem;
+  }
+  
+  .footer-section.contact p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* Add spacing between the icon and text */
+    justify-content: center; /* Center align icons and text */
+    margin: 0.5rem 0; /* Add consistent spacing between lines */
+    text-align: center; /* Ensure text is centered */
+  }
+  
+  .footer-section.contact p svg {
+    flex-shrink: 0; /* Prevent icons from shrinking */
+    color: var(--primary-main); /* Add a distinct color to icons */
+  }
+  
+  .footer-section.contact {
+    align-items: center; /* Center align the entire section */
   }
   
   .social {
@@ -93,4 +113,35 @@
       font-size: 1.8rem;
     }
   }
-  
+
+/* Responsive Enhancements */
+.footer {
+  padding: 1.5rem 0;
+}
+
+.footer-container {
+  flex-wrap: wrap;
+}
+
+.footer-section {
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .footer-section h3 {
+    font-size: 1.2rem;
+  }
+
+  .footer-section p {
+    font-size: 0.9rem;
+  }
+
+  .social-icon {
+    font-size: 1.5rem;
+  }
+
+  .footer-section.contact p {
+    justify-content: center; /* Center align icons and text */
+    text-align: center; /* Ensure text is centered */
+  }
+}

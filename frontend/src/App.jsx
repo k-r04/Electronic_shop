@@ -29,6 +29,7 @@ import UsersList from './Admin/UsersList.jsx'
 import UpdateRole from './Admin/UpdateRole.jsx'
 import OrderList from './Admin/OrderList.jsx'
 import UpdateOders from './Admin/UpdateOders.jsx'
+import ReviewsList from './Admin/ReviewsList.jsx'
 
 function App() {
   const { isAuthenticated, user } = useSelector(state => state.user);
@@ -70,6 +71,7 @@ function App() {
       <Route path="/admin/user/:userId" element={<ProtectedRoute element={<UpdateRole />} adminOnly={true} />} />
       <Route path="/admin/orders" element={<ProtectedRoute element={<OrderList />} adminOnly={true} />} />
       <Route path="/admin/order/:orderId" element={<ProtectedRoute element={<UpdateOders />} adminOnly={true} />} />
+      <Route path="/admin/reviews" element={<ProtectedRoute element={<ReviewsList />} adminOnly={true} />} />
     </Routes>
     {isAuthenticated && (<UserDashboard  user={user}/>)}
    </Router>
